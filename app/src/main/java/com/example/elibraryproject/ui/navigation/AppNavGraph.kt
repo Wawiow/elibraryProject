@@ -10,11 +10,15 @@ import androidx.navigation.navArgument
 import com.example.elibraryproject.ui.screens.DetailScreen
 import com.example.elibraryproject.ui.screens.KatalogScreen
 import com.example.elibraryproject.ui.screens.LandingScreen
+import com.example.elibraryproject.viewmodel.BookViewModel
+import com.example.elibraryproject.viewmodel.DetailViewModel
 
 @Composable
 fun AppNavGraph(
     navController: NavHostController,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    detailViewModel: DetailViewModel,
+    bookViewModel: BookViewModel
 ) {
     NavHost(
         navController = navController,
@@ -30,7 +34,6 @@ fun AppNavGraph(
             KatalogScreen(navController)
         }
 
-        // DETAIL PAKAI bookKey (String)
         composable(
             route = "detail/{bookKey}",
             arguments = listOf(
@@ -39,10 +42,13 @@ fun AppNavGraph(
                 }
             )
         ) { backStackEntry ->
-            val bookKey = backStackEntry.arguments?.getString("bookKey") ?: ""
+
+            val key = backStackEntry.arguments?.getString("bookKey") ?: ""
+
             DetailScreen(
                 navController = navController,
-                bookKey = bookKey
+                bookKey = key,
+                viewModel = detailViewModel
             )
         }
     }

@@ -14,7 +14,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.example.elibraryproject.ui.components.AppHeader
 import com.example.elibraryproject.ui.components.BookCard
-import com.example.elibraryproject.data.dummyBooks
+import com.example.elibraryproject.data.repository.dummyBooks
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

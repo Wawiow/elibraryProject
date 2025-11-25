@@ -32,7 +32,7 @@ fun KatalogScreen(
                 BookCard(
                     book = book,
                     modifier = Modifier.clickable {
-                        navController.navigate("detail/${book.key ?: ""}")
+                        navController.navigate("detail/${book.key}")
                     }
                 )
             }

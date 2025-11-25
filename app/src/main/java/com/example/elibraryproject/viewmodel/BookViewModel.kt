@@ -1,6 +1,6 @@
 package com.example.elibraryproject.viewmodel
 
-import BookRepository
+import com.example.elibraryproject.data.repository.BookRepository
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
